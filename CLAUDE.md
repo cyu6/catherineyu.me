@@ -8,12 +8,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 npm start        # dev server at http://localhost:5173
 npm run build    # production build to /dist
 npm run preview  # preview the production build locally
-npm run deploy   # build + deploy to GitHub Pages (gh-pages -d dist)
 ```
 
 ## Architecture
 
-Personal website built with **Vite + React 18 + TypeScript**, deployed to GitHub Pages at `catherineyu.me`. Uses `HashRouter` (not `BrowserRouter`) for GitHub Pages compatibility.
+Personal website built with **Vite + React 18 + TypeScript**, deployed to Vercel at `catherineyu.me`. Uses `HashRouter` (not `BrowserRouter`), so URLs look like `/#/projects`; switching to `BrowserRouter` would need an SPA rewrite in `vercel.json`.
 
 **Stack:** Vite 5, React 18, React Router v6, MUI v5 (`@mui/material`), Emotion, TypeScript 5.
 
@@ -33,7 +32,9 @@ Personal website built with **Vite + React 18 + TypeScript**, deployed to GitHub
 
 ## Deployment
 
-The site deploys to GitHub Pages via `gh-pages`. The `CNAME` file sets the custom domain. Run `npm run deploy` to publish (runs build first, outputs to `dist/`).
+The site is hosted on Vercel (project `catherineyu-me`), which is connected to the GitHub repo. Pushing to `master` builds and deploys to production; other branches get preview deployments. `dist/` is build output and is not committed.
+
+The custom domain is set in the Vercel project settings, with DNS managed at Namecheap. `www` redirects to `catherineyu.me`.
 
 ## Adding blog posts
 
