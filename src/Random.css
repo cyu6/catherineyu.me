@@ -1,17 +1,19 @@
-#centered {
-  text-align: center;
-}
-
-.Random-content {
-  padding-top: 140px;
-  padding-bottom: 20px;
-}
-
-.Random-content a {
-  color: #016c84;
-  text-decoration: none;
+.Random-content ul {
+  margin: 16px 0 48px;
+  padding-left: 32px;
 }
 
 .Random-content li {
   list-style-image: url(cat_with_heart_bullet.png);
+  margin-bottom: 8px;
+}
+
+.Random-content a {
+  color: #016c84;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(1, 108, 132, 0.35);
+}
+
+.Random-content a:hover {
+  text-decoration-color: currentColor;
 }

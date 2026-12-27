@@ -1,49 +1,76 @@
-import { Card, CardActions, CardContent, CardMedia, Button, Typography } from '@mui/material';
+import { Box, Link, Typography } from '@mui/material';
 
-interface ProjectCardProps {
-  img?: string;
+export interface Project {
   name: string;
   time: string;
+  role?: string;
   description: string;
   tools?: string;
-  path?: string;
-  link?: string;
-  path2?: string;
-  link2?: string;
+  img?: string;
+  imgAlt?: string;
+  /** CSS object-position, to keep the subject in frame when cropped. */
+  imgPosition?: string;
+  links?: { label: string; href: string }[];
 }
 
-export default function ProjectCard(props: ProjectCardProps) {
+export default function ProjectCard({ project }: { project: Project }) {
+  const { name, time, role, description, tools, img, imgAlt, imgPosition, links } = project;
+
   return (
-    <Card sx={{ maxWidth: 500, mb: '50px' }}>
-      {props.img && (
-        <CardMedia component="img" sx={{ height: 250 }} image={props.img} title={props.name} />
+    <Box component="article" sx={{ minWidth: 0 }}>
+      {img && (
+        <Box
+          component="img"
+          src={img}
+          alt={imgAlt ?? ''}
+          loading="lazy"
+          sx={{
+            display: 'block',
+            width: '100%',
+            aspectRatio: '8 / 5',
+            objectFit: 'cover',
+            objectPosition: imgPosition,
+            borderRadius: '10px',
+            mb: 2.5,
+          }}
+        />
       )}
-      <CardContent>
-        <Typography variant="h5" component="h2">
-          {props.name}
+      <Typography variant="h5" component="h2" sx={{ lineHeight: 1.25 }}>
+        {name}
+      </Typography>
+      <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+        {role ? `${time}, ${role}` : time}
+      </Typography>
+      <Typography variant="body1" sx={{ mt: 1.5, maxWidth: '62ch' }}>
+        {description}
+      </Typography>
+      {tools && (
+        <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5 }}>
+          {tools}
         </Typography>
-        <Typography gutterBottom variant="body2" color="text.secondary" component="p">
-          {props.time}
-        </Typography>
-        <Typography gutterBottom variant="body2" component="p">
-          {props.description}
-        </Typography>
-        <Typography variant="body2" color="text.secondary" component="p">
-          {props.tools}
-        </Typography>
-      </CardContent>
-      <CardActions>
-        {props.path && (
-          <Button size="small" color="primary" href={props.path} target="_blank" rel="noopener noreferrer">
-            {props.link}
-          </Button>
-        )}
-        {props.path2 && (
-          <Button size="small" color="primary" href={props.path2} target="_blank" rel="noopener noreferrer">
-            {props.link2}
-          </Button>
-        )}
-      </CardActions>
-    </Card>
+      )}
+      {links && (
+        <Box sx={{ display: 'flex', flexWrap: 'wrap', columnGap: 3, mt: 1 }}>
+          {links.map(({ label, href }) => (
+            <Link
+              key={href}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              sx={{
+                py: 0.75,
+                fontWeight: 500,
+                color: 'primary.main',
+                textUnderlineOffset: '4px',
+                textDecorationColor: 'rgba(1, 108, 132, 0.35)',
+                '&:hover': { textDecorationColor: 'currentColor' },
+              }}
+            >
+              {label}
+            </Link>
+          ))}
+        </Box>
+      )}
+    </Box>
   );
 }

@@ -1,14 +1,13 @@
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import { Link as RouterLink } from 'react-router-dom';
-import { Typography, List, ListItem, IconButton, Link, Box, GlobalStyles } from '@mui/material';
+import { Typography, List, ListItem, IconButton, Link, Box } from '@mui/material';
 import EmailIcon from '@mui/icons-material/Email';
 import InstagramIcon from '@mui/icons-material/Instagram';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import GitHubIcon from '@mui/icons-material/GitHub';
 import MusicNoteRoundedIcon from '@mui/icons-material/MusicNoteRounded';
 import ArticleIcon from '@mui/icons-material/Article';
-import FOG from 'vanta/dist/vanta.fog.min';
-import * as THREE from 'three';
+import FogBackground from './FogBackground';
 import name from './name-cropped.svg';
 import head from './cat_with_heart.png';
 import './App.css';
@@ -17,41 +16,9 @@ const iconSx = { color: 'white', mr: '10px' };
 const linkSx = { textDecoration: 'none', color: '#fff' };
 
 export default function Home() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const vantaRef = useRef<{ destroy: () => void } | null>(null);
-
-  useEffect(() => {
-    if (!vantaRef.current && containerRef.current) {
-      vantaRef.current = FOG({
-        el: containerRef.current,
-        THREE: THREE,
-        mouseControls: true,
-        touchControls: true,
-        gyroControls: false,
-        minHeight: 200.0,
-        minWidth: 200.0,
-        highlightColor: '#e498c9',
-        midtoneColor: '#a599b5',
-        lowlightColor: '#016c84',
-        baseColor: '#efc69b',
-        speed: 1.2,
-      });
-    }
-    return () => {
-      if (vantaRef.current) {
-        vantaRef.current.destroy();
-        vantaRef.current = null;
-      }
-    };
-  }, []);
-
   return (
     <>
-      {/* Match the fog so the default blue never shows when overscrolling */}
-      <GlobalStyles styles={{ html: { backgroundColor: '#efc69b' } }} />
-
-      {/* Fog stays fixed to the viewport while the content scrolls over it */}
-      <div ref={containerRef} style={{ position: 'fixed', inset: 0, zIndex: -1 }} />
+      <FogBackground />
 
       <Box
         sx={{

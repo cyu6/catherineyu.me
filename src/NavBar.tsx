@@ -9,7 +9,7 @@ const CustomButton = styled(Button)<{ to?: string; component?: React.ElementType
   textTransform: 'none',
   fontSize: 16,
   '&:hover': {
-    backgroundColor: '#ffffff',
+    backgroundColor: 'transparent',
     boxShadow: 'none',
     textDecoration: 'underline',
   },
